@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yassin & Sherihan Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8f5f2;
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* COVER SCREEN */
+#cover {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#fdf8f3,#efe7df);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+#cover h1 {
+  font-family: 'Playfair Display';
+  font-size: 38px;
+}
+
+#cover button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  background: #b89b72;
+  color: white;
+  font-size: 16px;
+}
+
+/* MAIN */
+.container {
+  padding: 60px 20px;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-family: 'Playfair Display';
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.details {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  font-size: 22px;
+  color: #b89b72;
+  margin: 20px 0;
+}
+
+/* BUTTONS */
+button.action {
+  background: #b89b72;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  margin: 8px;
+  font-size: 15px;
+}
+
+/* GALLERY */
+.gallery {
+  margin-top: 40px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  margin: 10px 0;
+}
+
+/* RSVP */
+.rsvp {
+  margin-top: 30px;
+}
+input {
+  padding: 10px;
+  width: 80%;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #b89b72;
+  color: white;
+  border-radius: 50%;
+  padding: 12px;
+  border: none;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <h1>Yassin & Sherihan</h1>
+  <p>Wedding Invitation</p>
+  <button onclick="startExperience()">Open Invitation</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<!-- MAIN -->
+<div class="container">
+
+  <div class="box">
+    <h2>You're Invited</h2>
+    <h1>Yassin Shousha <br>&<br> Sherihan El Gohary</h1>
+
+    <p class="details">📅 5 June 2026</p>
+    <p class="details">⏰ 5:00 PM</p>
+
+    <div id="countdown" class="countdown"></div>
+
+    <button class="action" onclick="openMap()">📍 View Location</button>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1529634891721-8b4d03e0b0c5">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+  </div>
+
+  <!-- RSVP -->
+  <div class="rsvp">
+    <h2>RSVP</h2>
+    <input type="text" placeholder="Your Name">
+    <br>
+    <button class="action">Confirm Attendance</button>
+  </div>
+
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<script>
+// START EXPERIENCE
+function startExperience(){
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("music").play();
+}
+
+// COUNTDOWN
+const weddingDate = new Date("June 5, 2026 17:00:00").getTime();
+
+setInterval(function(){
+  const now = new Date().getTime();
+  const d = weddingDate - now;
+
+  const days = Math.floor(d/(1000*60*60*24));
+  const hours = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((d%(1000*60*60))/(1000*60));
+
+  document.getElementById("countdown").innerHTML =
+  days+" Days "+hours+" Hours "+mins+" Minutes";
+},1000);
+
+// MAP
+  function openMap(){
+  window.open("https://www.google.com/maps/search/?api=1&query=Dreamland+Fairy+Garden+Hilton+Pyramids+Golf", "_blank");
+});
+}
+
+// MUSIC TOGGLE
+function toggleMusic(){
+  const m = document.getElementById("music");
+  if(m.paused){m.play();} else {m.pause();}
+}
+</script>
+
+</body>
+</html>
